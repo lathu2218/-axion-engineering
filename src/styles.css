@@ -1,0 +1,196 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Outfit", "Inter", "Helvetica Neue", ui-sans-serif, system-ui;
+  --font-heading: "Outfit", "Inter", "Helvetica Neue", ui-sans-serif, system-ui;
+  --font-sans: "Outfit", "Inter", "Helvetica Neue", ui-sans-serif, system-ui;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-steel: var(--steel);
+  --color-navy: var(--navy);
+  --color-oil: var(--oil);
+  --color-cyan-glow: var(--cyan-glow);
+  --color-orange-glow: var(--orange-glow);
+}
+
+:root {
+  --radius: 0.375rem;
+
+  /* Premium Light Theme - Reference Image 1 */
+  --background: #f4f7f9;                             /* Soft cool light blue-gray tint */
+  --foreground: #0c2340;                             /* Deep corporate navy */
+  --card: #ffffff;                                   /* Pure white for cards & boxes */
+  --card-foreground: #0c2340;
+  --popover: #ffffff;
+  --popover-foreground: #0c2340;
+
+  --primary: #ff7a00;                                /* Vibrant industrial orange */
+  --primary-foreground: #ffffff;
+  --secondary: #eef2f6;                              /* Clean light-gray-blue */
+  --secondary-foreground: #0c2340;
+  --muted: #f1f5f9;
+  --muted-foreground: #5e6f82;                       /* Steel gray for subtexts */
+  --accent: #ff7a00;
+  --accent-foreground: #ffffff;
+  --destructive: oklch(0.6 0.22 28);
+  --destructive-foreground: oklch(1 0 0);
+  --border: #e2e8f0;                                 /* Clean border color */
+  --input: #e2e8f0;
+  --ring: #ff7a00;
+
+  --steel: #5e6f82;
+  --navy: #0c2340;
+  --oil: #071527;
+  --cyan-glow: #ff7a00;
+  --orange-glow: #ff7a00;
+
+  --gradient-hero: linear-gradient(135deg, #ffffff 0%, #f4f7f9 100%);
+  --gradient-accent: linear-gradient(135deg, #ff7a00, #ff9f43);
+  --gradient-orange: linear-gradient(135deg, #ff7a00, #ff9f43);
+  --gradient-card: linear-gradient(180deg, #ffffff, #f8fafc);
+
+  --shadow-glow-cyan: 0 10px 30px -12px rgba(255, 122, 0, 0.15);
+  --shadow-glow-orange: 0 10px 30px -12px rgba(255, 122, 0, 0.25);
+  --shadow-elevated: 0 18px 48px -24px rgba(12, 35, 64, 0.08);
+
+  --grid-line: rgba(255, 122, 0, 0.04);
+}
+
+.dark {
+  /* Premium Dark Theme - Reference Image 2 */
+  --background: #06151d;                             /* Deep dark teal-slate */
+  --foreground: #f8fafc;                             /* Clean crisp white/off-white */
+  --card: #0a222e;                                   /* Slightly lighter dark-teal for cards */
+  --card-foreground: #f8fafc;
+  --popover: #0a222e;
+  --popover-foreground: #f8fafc;
+
+  --primary: #ff7a00;                                /* Vibrant industrial orange */
+  --primary-foreground: #ffffff;
+  --secondary: #0d2a3a;                              /* Darker secondary tone */
+  --secondary-foreground: #f8fafc;
+  --muted: #081d28;
+  --muted-foreground: #94a3b8;                       /* Soft steel gray for dark mode */
+  --accent: #ff7a00;
+  --accent-foreground: #ffffff;
+  --destructive: oklch(0.6 0.22 28);
+  --destructive-foreground: oklch(1 0 0);
+  --border: #143444;                                 /* Clean dark-teal borders */
+  --input: #143444;
+  --ring: #ff7a00;
+
+  --steel: #94a3b8;
+  --navy: #f8fafc;
+  --oil: #040e14;
+  --cyan-glow: #ff7a00;
+  --orange-glow: #ff7a00;
+
+  --gradient-hero: linear-gradient(135deg, #06151d 0%, #040e14 100%);
+  --gradient-accent: linear-gradient(135deg, #ff7a00, #ff9f43);
+  --gradient-orange: linear-gradient(135deg, #ff7a00, #ff9f43);
+  --gradient-card: linear-gradient(180deg, #0a222e, #06151d);
+
+  --shadow-glow-cyan: 0 10px 30px -12px rgba(255, 122, 0, 0.2);
+  --shadow-glow-orange: 0 10px 30px -12px rgba(255, 122, 0, 0.3);
+  --shadow-elevated: 0 18px 48px -24px rgba(0, 0, 0, 0.4);
+
+  --grid-line: rgba(255, 122, 0, 0.05);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+    color: var(--foreground);
+    font-weight: 600;
+  }
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0;
+    font-weight: 600;
+  }
+}
+
+@layer components {
+  .blueprint-grid {
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .glass-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--primary);
+    transition: all 0.25s ease;
+  }
+  .glass-card:hover {
+    border-color: var(--primary);
+    box-shadow: var(--shadow-elevated);
+    transform: translateY(-2px);
+  }
+  .glow-cyan { box-shadow: var(--shadow-glow-cyan); }
+  .glow-orange { box-shadow: var(--shadow-glow-orange); }
+  .text-glow { text-shadow: none; }
+  .accent-bar {
+    width: 40px; height: 3px; background: var(--primary);
+    border-radius: 2px;
+  }
+  .pipeline-line {
+    position: absolute; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    opacity: 0.25;
+    animation: pipeline-flow 6s linear infinite;
+  }
+}
+
+@keyframes pipeline-flow {
+  0% { transform: translateX(-100%); opacity: 0; }
+  50% { opacity: 0.3; }
+  100% { transform: translateX(100%); opacity: 0; }
+}
+@keyframes gear-spin { to { transform: rotate(360deg); } }
+.animate-gear { animation: gear-spin 8s linear infinite; }
+@keyframes float-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-float-up { animation: float-up 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
