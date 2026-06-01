@@ -1,18 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import logo from "../../assets/logo.jpg";
-import {
-  Menu,
-  X,
-  ArrowRight,
-  ChevronDown,
-} from "lucide-react";
+import logoLight from "../../assets/logo_light.jpeg";
+import { Menu, X, ArrowRight, ChevronDown } from "lucide-react";
 
 const nav = [
   { to: "/", label: "Home" },
-
   {
-     to: "/services",label: "Services",
+    to: "/services",
+    label: "Services",
     dropdown: [
       { to: "/services/design", label: "API 6D Valve Solutions" },
       { to: "/services/engineering", label: "Compressor Services" },
@@ -20,7 +16,6 @@ const nav = [
       { to: "/services/inspection-qaqc", label: "Inspection & QA/QC" },
     ],
   },
-
   {
     label: "Expertise",
     dropdown: [
@@ -28,7 +23,6 @@ const nav = [
       { to: "/projects", label: "Projects" },
     ],
   },
-
   {
     label: "Industries",
     dropdown: [
@@ -37,7 +31,6 @@ const nav = [
       { to: "/industries/energy", label: "Energy" },
     ],
   },
-
   { to: "/about", label: "About Us" },
   { to: "/culture", label: "Culture" },
 ];
@@ -69,17 +62,15 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b-2 border-[#ff7a00] bg-background/95 backdrop-blur transition-colors duration-300">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2.5 group">
           <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-sm">
             <img
-              src={logo}
+              src={theme === "dark" ? logoLight : logo}
               alt="SME Logo"
               className="h-full w-full object-contain"
             />
           </div>
-
           <div className="leading-tight">
             <div className="font-display text-base font-bold text-foreground">
               SOLIDS & MODELS ENGINEERING
@@ -92,22 +83,23 @@ export function Header() {
 
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-8">
-
           {nav.map((n, index) => (
             <div key={index} className="relative group">
-
               {n.dropdown ? (
                 <>
                   <div className="flex items-center gap-1">
-  {n.to ? (
-    <Link to={n.to} className="py-2 text-sm font-medium text-foreground/70 transition-colors hover:text-primary">
-      {n.label}
-    </Link>
-  ) : (
-    <span className="py-2 text-sm font-medium text-foreground/70">{n.label}</span>
-  )}
-  <ChevronDown className="h-4 w-4 text-foreground/70" />
-</div>
+                    {n.to ? (
+                      <Link
+                        to={n.to}
+                        className="py-2 text-sm font-medium text-foreground/70 transition-colors hover:text-primary"
+                      >
+                        {n.label}
+                      </Link>
+                    ) : (
+                      <span className="py-2 text-sm font-medium text-foreground/70">{n.label}</span>
+                    )}
+                    <ChevronDown className="h-4 w-4 text-foreground/70" />
+                  </div>
 
                   {/* Dropdown Menu */}
                   <div className="absolute left-0 top-full hidden min-w-[240px] rounded-md border border-border bg-background shadow-xl group-hover:block z-50">
@@ -134,10 +126,8 @@ export function Header() {
                   {n.label}
                 </Link>
               )}
-
             </div>
           ))}
-
         </nav>
 
         {/* Desktop Actions (Theme Toggle + Contact Button) */}
@@ -149,13 +139,20 @@ export function Header() {
           >
             <span
               className={`${
-                theme === "dark" ? "translate-x-[3px] bg-[#ff7a00]" : "translate-x-[22px] bg-[#fff6e0]"
+                theme === "dark"
+                  ? "translate-x-[3px] bg-[#ff7a00]"
+                  : "translate-x-[22px] bg-[#fff6e0]"
               } inline-flex h-4 w-4 transform items-center justify-center rounded-full shadow-sm transition-transform duration-300`}
             >
               {theme === "dark" ? (
                 <svg className="h-2.5 w-2.5 text-white fill-current" viewBox="0 0 24 24">
                   <circle cx="12" cy="12" r="5" />
-                  <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+                  <path
+                    d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                  />
                 </svg>
               ) : (
                 <svg className="h-2.5 w-2.5 text-[#ff9f00] fill-current" viewBox="0 0 24 24">
@@ -183,13 +180,20 @@ export function Header() {
           >
             <span
               className={`${
-                theme === "dark" ? "translate-x-[3px] bg-[#ff7a00]" : "translate-x-[22px] bg-[#fff6e0]"
+                theme === "dark"
+                  ? "translate-x-[3px] bg-[#ff7a00]"
+                  : "translate-x-[22px] bg-[#fff6e0]"
               } inline-flex h-4 w-4 transform items-center justify-center rounded-full shadow-sm transition-transform duration-300`}
             >
               {theme === "dark" ? (
                 <svg className="h-2.5 w-2.5 text-white fill-current" viewBox="0 0 24 24">
                   <circle cx="12" cy="12" r="5" />
-                  <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+                  <path
+                    d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                  />
                 </svg>
               ) : (
                 <svg className="h-2.5 w-2.5 text-[#ff9f00] fill-current" viewBox="0 0 24 24">
@@ -199,16 +203,8 @@ export function Header() {
             </span>
           </button>
 
-          <button
-            onClick={() => setOpen(!open)}
-            className="text-foreground"
-            aria-label="Menu"
-          >
-            {open ? (
-              <X className="h-6 w-6" />
-            ) : (
-              <Menu className="h-6 w-6" />
-            )}
+          <button onClick={() => setOpen(!open)} className="text-foreground" aria-label="Menu">
+            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
       </div>
@@ -217,18 +213,12 @@ export function Header() {
       {open && (
         <div className="md:hidden border-t border-border bg-background">
           <div className="flex flex-col px-6 py-4 gap-1">
-
             {nav.map((n, index) => (
               <div key={index}>
-
                 {n.dropdown ? (
                   <>
                     <button
-                      onClick={() =>
-                        setMobileDropdown(
-                          mobileDropdown === n.label ? null : n.label
-                        )
-                      }
+                      onClick={() => setMobileDropdown(mobileDropdown === n.label ? null : n.label)}
                       className="flex w-full items-center justify-between py-3 text-sm font-medium text-foreground/70 hover:text-primary"
                     >
                       {n.label}
@@ -265,7 +255,6 @@ export function Header() {
                     {n.label}
                   </Link>
                 )}
-
               </div>
             ))}
 
@@ -277,7 +266,6 @@ export function Header() {
             >
               Contact us
             </Link>
-
           </div>
         </div>
       )}
